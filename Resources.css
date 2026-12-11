@@ -1,0 +1,332 @@
+/* =========================================================
+   EventSphere — Resources Page
+   Header, buttons, toolbar, cards, modal and form come from
+   Events.css (import it first). This file adds the parts that
+   are specific to resources, plus the unified tabbed page.
+   ========================================================= */
+
+/* ---------- Statistics ---------- */
+
+.resources-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 17px;
+}
+
+.resources-stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 15px;
+  border: 1px solid var(--events-border);
+  border-radius: var(--events-radius);
+  background: var(--events-white);
+  box-shadow: var(--events-shadow);
+}
+
+.resources-stat > span {
+  color: var(--events-muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.resources-stat > strong {
+  color: var(--events-ink-dark);
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.resources-stat > small {
+  color: #92a096;
+  font-size: 10px;
+}
+
+.resources-stat.available > strong {
+  color: #28765d;
+}
+
+.resources-stat.unavailable > strong {
+  color: #b74444;
+}
+
+.resources-stat.maintenance > strong {
+  color: #a76a18;
+}
+
+/* ---------- Toolbar: search + 2 filters + buttons ---------- */
+
+.events-toolbar.resources-toolbar {
+  grid-template-columns:
+    minmax(180px, 1fr)
+    minmax(130px, 170px)
+    minmax(130px, 170px)
+    auto;
+}
+
+.resources-toolbar-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- Availability badges ---------- */
+
+.events-status.status-available {
+  border-color: #cce8d6;
+  background: #edf8f0;
+  color: #28765d;
+}
+
+.events-status.status-unavailable {
+  border-color: #f0d0cd;
+  background: #fff0ef;
+  color: #b74444;
+}
+
+.events-status.status-maintenance {
+  border-color: #f3dfb9;
+  background: #fff7e8;
+  color: #a76a18;
+}
+
+/* ---------- Card description ---------- */
+
+.resources-card-description {
+  display: -webkit-box;
+  margin: -6px 0 14px;
+  overflow: hidden;
+  color: var(--events-muted);
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ---------- Pagination ---------- */
+
+.resources-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 17px;
+  color: var(--events-muted);
+  font-size: 11px;
+}
+
+.resources-pagination > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.resources-pagination > div > span {
+  min-width: 48px;
+  color: var(--events-ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Modal form extras ---------- */
+
+.events-form > label.resources-field-wide {
+  grid-column: 1 / -1;
+}
+
+.events-form > label textarea {
+  width: 100%;
+  min-height: 88px;
+  height: auto;
+  padding: 10px 12px;
+  border: 1px solid #dce6dd;
+  border-radius: 8px;
+  background: #fbfcfa;
+  color: var(--events-ink);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  outline: none;
+  resize: vertical;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background 150ms ease;
+}
+
+.events-form > label textarea::placeholder {
+  color: #9aaba4;
+}
+
+.events-form > label textarea:focus {
+  border-color: var(--events-primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 135, 115, 0.09);
+}
+
+.resources-page .events-inline-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #a33b35;
+  font-size: 12px;
+}
+
+/* =========================================================
+   Unified resources page (tabs)
+   ========================================================= */
+
+.unified-resources-page {
+  padding-bottom: 28px;
+}
+
+/* ---------- Tab bar ---------- */
+
+.unified-resources-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 20px;
+  padding: 6px;
+  border: 1px solid var(--events-border);
+  border-radius: var(--events-radius);
+  background: var(--events-white);
+  box-shadow: var(--events-shadow);
+}
+
+.unified-resources-tab {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--events-ink-dark);
+  text-align: left;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.unified-resources-tab strong {
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.unified-resources-tab small {
+  color: var(--events-muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.unified-resources-tab:hover:not(.active) {
+  border-color: #cfe3d8;
+  background: var(--events-primary-soft);
+  color: var(--events-primary-dark);
+}
+
+.unified-resources-tab.active {
+  border-color: var(--events-primary);
+  background: var(--events-primary);
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(37, 135, 115, 0.13);
+}
+
+.unified-resources-tab.active small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Tab content ---------- */
+
+.unified-resources-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.unified-resources-content > * {
+  min-width: 0;
+}
+
+/* The unified page already shows the main title, so the inner pages keep
+   only their one-line description (and the Add resource button). */
+
+.unified-resources-content .events-page-header,
+.unified-resources-content .ro-page-header {
+  margin-bottom: 16px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.unified-resources-content .events-page-header .events-eyebrow,
+.unified-resources-content .events-page-header h2,
+.unified-resources-content .ro-page-header .ro-eyebrow,
+.unified-resources-content .ro-page-header h2 {
+  display: none;
+}
+
+.unified-resources-content .events-page-header > div > p:last-child,
+.unified-resources-content .ro-page-header > div > p:last-child {
+  margin: 0;
+  color: var(--events-muted);
+  font-size: 12px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .resources-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .events-toolbar.resources-toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(130px, 170px) minmax(130px, 170px);
+  }
+
+  .events-toolbar.resources-toolbar .resources-toolbar-buttons {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .resources-stats {
+    gap: 10px;
+  }
+
+  .resources-stat {
+    padding: 12px;
+  }
+
+  .resources-stat > strong {
+    font-size: 21px;
+  }
+
+  .events-toolbar.resources-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resources-toolbar-buttons > button {
+    flex: 1;
+  }
+
+  .resources-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .unified-resources-tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unified-resources-tab {
+    transition-duration: 0.01ms !important;
+  }
+}

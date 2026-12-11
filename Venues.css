@@ -1,0 +1,539 @@
+/* =========================================================
+   EventSphere — Venues Page
+   Theme: Matches the Events page
+   Font: Inter / Segoe UI
+   ========================================================= */
+
+.venues-page {
+  --venues-ink: #153f38;
+  --venues-ink-dark: #103b34;
+  --venues-muted: #7a918b;
+  --venues-primary: #258773;
+  --venues-primary-dark: #1b705f;
+  --venues-primary-soft: #eaf5ef;
+  --venues-border: #e2e9e1;
+  --venues-shadow: 0 3px 15px rgba(24, 63, 54, 0.045);
+  --venues-radius: 12px;
+
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
+  margin: 0 auto;
+  color: var(--venues-ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.venues-page *,
+.venues-page *::before,
+.venues-page *::after {
+  box-sizing: border-box;
+}
+
+.venues-page button,
+.venues-page input,
+.venues-page select {
+  font-family: inherit;
+}
+
+/* ---------- Page heading ---------- */
+
+.venues-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--venues-border);
+}
+
+.venues-page-header > div {
+  min-width: 0;
+}
+
+.venues-eyebrow {
+  margin: 0 0 5px;
+  color: var(--venues-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.venues-page-header h2 {
+  margin: 0;
+  color: var(--venues-ink-dark);
+  font-size: clamp(23px, 2.2vw, 29px);
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  line-height: 1.25;
+}
+
+.venues-subtitle {
+  margin: 7px 0 0;
+  color: var(--venues-muted);
+  font-size: 12px;
+}
+
+/* ---------- Buttons ---------- */
+
+.venues-primary-button,
+.venues-secondary-button,
+.venues-danger-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.venues-primary-button {
+  border-color: var(--venues-primary);
+  background: var(--venues-primary);
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(37, 135, 115, 0.13);
+}
+
+.venues-primary-button:hover:not(:disabled) {
+  border-color: var(--venues-primary-dark);
+  background: var(--venues-primary-dark);
+}
+
+.venues-secondary-button {
+  border-color: var(--venues-border);
+  background: #ffffff;
+  color: var(--venues-ink-dark);
+}
+
+.venues-secondary-button:hover:not(:disabled) {
+  border-color: #b8d7ca;
+  background: var(--venues-primary-soft);
+  color: var(--venues-primary-dark);
+}
+
+.venues-danger-button {
+  border-color: #f0d5d2;
+  background: #fff7f6;
+  color: #bd4949;
+}
+
+.venues-danger-button:hover:not(:disabled) {
+  border-color: #e7b4b0;
+  background: #fdebea;
+}
+
+.venues-page button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.venues-page button:focus-visible {
+  outline: 3px solid rgba(37, 135, 115, 0.2);
+  outline-offset: 2px;
+}
+
+/* ---------- Alerts ---------- */
+
+.venues-alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 11px 13px;
+  border: 1px solid;
+  border-radius: 9px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.venues-alert button {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.venues-alert-error {
+  border-color: #f0ceca;
+  background: #fff4f2;
+  color: #a33b35;
+}
+
+.venues-alert-success {
+  border-color: #cbe7d6;
+  background: #edf8f0;
+  color: #26734e;
+}
+
+/* ---------- Statistics ---------- */
+
+.venues-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 17px;
+}
+
+.venues-stat,
+.venues-card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--venues-border);
+  border-radius: var(--venues-radius);
+  background: #ffffff;
+  box-shadow: var(--venues-shadow);
+}
+
+.venues-stat span {
+  display: block;
+  color: var(--venues-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.venues-stat strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--venues-ink-dark);
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Toolbar ---------- */
+
+.venues-toolbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(145px, 190px) auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+  padding: 12px;
+  border: 1px solid var(--venues-border);
+  border-radius: var(--venues-radius);
+  background: #ffffff;
+  box-shadow: var(--venues-shadow);
+}
+
+.venues-toolbar input,
+.venues-toolbar select,
+.venues-form input {
+  width: 100%;
+  min-width: 0;
+  height: 39px;
+  margin: 0;
+  padding: 8px 11px;
+  border: 1px solid #dce6dd;
+  border-radius: 8px;
+  outline: none;
+  background: #fbfcfa;
+  color: var(--venues-ink);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.venues-toolbar input:focus,
+.venues-toolbar select:focus,
+.venues-form input:focus {
+  border-color: var(--venues-primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 135, 115, 0.09);
+}
+
+/* ---------- Venue cards ---------- */
+
+.venues-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.venues-card {
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.venues-card:hover {
+  transform: translateY(-2px);
+  border-color: #c5ddd0;
+  box-shadow: 0 7px 20px rgba(24, 63, 54, 0.07);
+}
+
+.venues-card-top {
+  margin-bottom: 13px;
+}
+
+.venues-status {
+  display: inline-flex;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.venues-status.is-available {
+  border-color: #cce8d6;
+  background: #edf8f0;
+  color: #28765d;
+}
+
+.venues-status.is-booked {
+  border-color: #f0d0cd;
+  background: #fff0ef;
+  color: #b74444;
+}
+
+.venues-card h3 {
+  margin: 0 0 4px;
+  color: var(--venues-ink-dark);
+  font-size: 15px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.venues-card-location {
+  margin: 0 0 14px;
+  color: var(--venues-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.venues-card-details {
+  margin-top: auto;
+  border-top: 1px solid #edf1ec;
+}
+
+.venues-card-details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf1ec;
+  font-size: 11px;
+}
+
+.venues-card-details span {
+  flex-shrink: 0;
+  color: var(--venues-muted);
+}
+
+.venues-card-details strong {
+  min-width: 0;
+  font-weight: 650;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.venues-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.venues-card-actions button {
+  flex: 1;
+}
+
+/* ---------- Empty and loading states ---------- */
+
+.venues-empty {
+  display: flex;
+  min-height: 180px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 18px;
+  border: 1px dashed #cddbd1;
+  border-radius: var(--venues-radius);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--venues-muted);
+  text-align: center;
+}
+
+.venues-empty h3 {
+  margin: 0;
+  color: var(--venues-ink-dark);
+  font-size: 16px;
+}
+
+.venues-empty p {
+  margin: 0 0 7px;
+  font-size: 12px;
+}
+
+/* ---------- Modal ---------- */
+
+.venues-modal-backdrop {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(14, 36, 30, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.venues-modal {
+  width: min(100%, 590px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 22px;
+  border: 1px solid var(--venues-border);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 20px 65px rgba(16, 59, 52, 0.2);
+}
+
+.venues-modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--venues-border);
+}
+
+.venues-modal-heading h2 {
+  margin: 0;
+  color: var(--venues-ink-dark);
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.venues-modal-close {
+  display: grid;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--venues-border);
+  border-radius: 8px;
+  background: #f8faf7;
+  color: var(--venues-muted);
+  font-size: 23px;
+  cursor: pointer;
+}
+
+/* ---------- Form ---------- */
+
+.venues-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.venues-form label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  color: var(--venues-ink-dark);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.venues-form-error,
+.venues-form-actions {
+  grid-column: 1 / -1;
+}
+
+.venues-form-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #f0ceca;
+  border-radius: 8px;
+  background: #fff4f2;
+  color: #a33b35;
+  font-size: 12px;
+}
+
+.venues-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding-top: 14px;
+  border-top: 1px solid var(--venues-border);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .venues-stat-grid,
+  .venues-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .venues-toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(130px, 170px);
+  }
+
+  .venues-toolbar button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .venues-page-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .venues-toolbar,
+  .venues-grid,
+  .venues-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .venues-toolbar button {
+    grid-column: auto;
+    justify-self: stretch;
+  }
+
+  .venues-modal-backdrop {
+    padding: 10px;
+  }
+
+  .venues-modal {
+    max-height: calc(100dvh - 20px);
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venues-page * {
+    transition-duration: 0.01ms !important;
+  }
+}
